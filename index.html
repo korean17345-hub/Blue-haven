@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dff2ff">
+<title>The Blue Haven ☁️</title>
+<style>
+:root {
+  --blue:#75acd2; --deep:#416f96; --pale:#e8f6ff;
+  --ink:#46647b; --white:#ffffff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--ink);
+  font-family:Georgia,serif;
+  background:linear-gradient(180deg,#e1f4ff,#f8fbff 55%,#eaf4ff);
+}
+button,input,textarea,select {font:inherit}
+button {
+  border:0; border-radius:22px; padding:10px 15px;
+  background:#dcefff; color:#416f96; cursor:pointer;
+}
+button:hover {filter:brightness(.97)}
+button.active {background:#75acd2;color:white}
+header {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:10px; padding:17px 6%;
+  position:sticky;top:0;z-index:10;
+  background:#f5fbffeF;backdrop-filter:blur(12px);
+  border-bottom:1px solid #fff;
+}
+.logo {font-size:22px;color:#477da7}
+nav {display:flex;gap:7px;flex-wrap:wrap}
+nav a {font:13px Arial;color:#557d9b;text-decoration:none;padding:7px}
+.hero {text-align:center;padding:65px 18px 48px}
+.eyebrow {font:11px Arial;letter-spacing:4px;color:#83abc8}
+h1 {font-size:clamp(43px,9vw,76px);font-weight:normal;color:#5289b2;margin:20px 0}
+.hero p {font:15px/1.8 Arial;color:#6d8da5;max-width:520px;margin:auto}
+.clouds {font-size:30px;letter-spacing:13px;margin:28px}
+section {padding:48px 6%;scroll-margin-top:80px}
+.section-title {text-align:center;font-size:31px;font-weight:normal;color:#5788ad;margin:0 0 10px}
+.sub {text-align:center;font:13px Arial;color:#8aa5b8;margin:0 auto 25px;line-height:1.7}
+.panel {
+  max-width:1050px;margin:0 auto;background:#ffffffc9;
+  border:1px solid white;border-radius:24px;padding:20px;
+  box-shadow:0 12px 35px #83b4d51a;
+}
+.world {
+  max-width:950px;margin:auto;overflow:hidden;border-radius:25px;
+  min-height:300px;position:relative;
+  background:linear-gradient(#9bd4f4 0%,#d8f1ff 60%,#eaf8ff 100%);
+  transition:background 1s;
+}
+.world.sunset {background:linear-gradient(#f5b6a0,#f9d7c2 55%,#b4d4e9)}
+.world.night {background:linear-gradient(#152c53,#354f7b 65%,#7896b3)}
+.sun {
+  position:absolute;top:35px;right:13%;width:58px;height:58px;
+  border-radius:50%;background:#fff0b6;box-shadow:0 0 35px #fff5c6;
+}
+.mountain {
+  position:absolute;bottom:105px;width:0;height:0;
+  border-left:180px solid transparent;border-right:180px solid transparent;
+  border-bottom:170px solid #9dc6d6;
+}
+.m1 {left:-30px}.m2 {left:25%;border-bottom-color:#83b2c8;transform:scale(.85)}
+.m3 {right:-60px;border-bottom-color:#a6cad9}
+.water {
+  position:absolute;bottom:0;width:100%;height:115px;
+  background:linear-gradient(#76b9d7,#a9d9e8);
+}
+.water:after {
+  content:"";position:absolute;top:25px;left:5%;width:90%;height:3px;
+  background:#d9f6ff;box-shadow:0 23px 0 #c4eaf5,0 49px 0 #d4f2fa;
+  opacity:.8;
+}
+.world.night .water {background:linear-gradient(#345b83,#789db8)}
+.world.night .sun {background:#fff4c9;box-shadow:0 0 25px #fff}
+.world.night .mountain {border-bottom-color:#314a70}
+.world.night .m2 {border-bottom-color:#253c61}
+.world.night .m3 {border-bottom-color:#3d5c7d}
+.world.night .water:after {background:#d9eaff}
+.world-caption {
+  position:absolute;bottom:18px;left:0;width:100%;
+  text-align:center;color:#fff;font:13px Arial;
+  text-shadow:0 1px 5px #456;
+}
+.world-controls {display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px}
+.cards {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;max-width:1000px;margin:auto;
+}
+.card {
+  display:block;text-align:center;padding:25px 16px;
+  border-radius:22px;background:#ffffffc9;border:1px solid white;
+  color:#587c98;text-decoration:none;
+}
+.card .emoji {font-size:35px;margin-bottom:12px}
+.card h3 {font-weight:normal;margin:5px}
+.card p {font:12px/1.6 Arial;color:#829bad}
+.toolbar {display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;align-items:center}
+.toolbar button {font:12px Arial;padding:9px 12px}
+.toolbar label {font:12px Arial;color:#66859b}
+.toolbar input[type=color] {width:37px;height:35px;border:0;background:none}
+.toolbar input[type=range] {width:85px}
+.canvas-wrap {
+  background:#edf5fa;border-radius:15px;padding:8px;
+  overflow:hidden;touch-action:none;
+}
+#paintArea {position:relative;width:100%;aspect-ratio:4/3;background:white;overflow:hidden;touch-action:none}
+#paintArea canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#paintArea canvas.active-layer {pointer-events:auto}
+.layer-list {display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.layer-list button {font:12px Arial}
+.small-note {font:11px/1.6 Arial;color:#8aa1b2;margin-top:10px}
+input[type=text],textarea {
+  width:100%;border:1px solid #d8e9f5;border-radius:13px;
+  padding:12px;background:#fbfdff;color:#46647b;
+}
+textarea {min-height:110px;resize:vertical}
+.entry,.can-card {
+  background:#f5faff;border:1px solid #e5f1fa;border-radius:16px;
+  padding:14px;margin:10px 0;
+}
+.entry small {color:#91aabd;font:11px Arial}
+.can-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.can-card img {width:100%;height:145px;object-fit:cover;border-radius:12px}
+.can-card h3 {font-size:16px;font-weight:normal}
+.can-card p {font:12px Arial;color:#7892a5}
+.music-row {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer {text-align:center;padding:35px;color:#91aabd;font:12px Arial}
+@media(max-width:550px) {
+ header {align-items:flex-start;flex-direction:column}
+ nav {gap:3px}
+ section {padding:38px 4%}
+ .panel {padding:13px}
+ .toolbar button {padding:9px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">The Blue Haven ☁️</div>
+  <nav>
+    <a href="#world">World</a>
+    <a href="#studio">Art</a>
+    <a href="#collection">Cans</a>
+    <a href="#music">Music</a>
+    <a href="#journal">Journal</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="eyebrow">A LITTLE WORLD OF CALM</div>
+  <h1>The Blue Haven</h1>
+  <p>Welcome, Aditi. A little corner of the internet for creativity,
+  peaceful moments, beautiful skies and little dreams.</p>
+  <div class="clouds">☁️ ✦ ☁️</div>
+  <a href="#world"><button class="active">Enter your little world ✨</button></a>
+</div>
+
+<section id="world">
+  <h2 class="section-title">A Peaceful Little World</h2>
+  <p class="sub">Take a breath. Stay a while. Enjoy the view.</p>
+  <div class="world" id="landscape">
+    <div class="sun"></div>
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+    <div class="mountain m3"></div>
+    <div class="water"></div>
+    <div class="world-caption" id="worldCaption">Somewhere under a peaceful sky ☁️</div>
+  </div>
+  <div class="world-controls">
+    <button onclick="setWorld('day')" class="active" id="dayBtn">☀️ Day</button>
+    <button onclick="setWorld('sunset')" id="sunsetBtn">🌅 Sunset</button>
+    <button onclick="setWorld('night')" id="nightBtn">🌙 Night</button>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Find Your Little Escape</h2>
+  <p class="sub">A few little spaces made for you.</p>
+  <div class="cards">
+    <a class="card" href="#studio"><div class="emoji">🎨</div><h3>Art Studio</h3><p>Draw, paint and create something beautiful.</p></a>
+    <a class="card" href="#collection"><div class="emoji">🥤</div><h3>Can Collection</h3><p>A little gallery for your favourite cans.</p></a>
+    <a class="card" href="#music"><div class="emoji">🎵</div><h3>Music Corner</h3><p>Soft melodies for quiet moments.</p></a>
+    <a class="card" href="#journal"><div class="emoji">📖</div><h3>Little Journal</h3><p>A private space for your thoughts.</p></a>
+  </div>
+</section>
+
+<section id="studio">
+  <h2 class="section-title">The Art Studio 🎨</h2>
+  <p class="sub">A blank canvas, a little imagination, and endless possibilities.</p>
+  <div class="panel">
+    <div class="toolbar">
+      <button class="active" data-tool="brush">🖌 Brush</button>
+      <button data-tool="pencil">✏️ Pencil</button>
+      <button data-tool="eraser">⌫ Eraser</button>
+      <button data-tool="line">／ Line</button>
+      <button data-tool="rect">▭ Rectangle</button>
+      <button data-tool="circle">◯ Circle</button>
+      <button data-tool="text">T Text</button>
+    </div>
+    <div class="toolbar">
+      <label>Colour <input type="color" id="colour" value="#438cc5"></label>
+      <label>Size <input type="range" id="size" min="1" max="45" value="5"></label>
+      <label>Opacity <input type="range" id="opacity" min="10" max="100" value="100"></label>
+    </div>
+    <div class="toolbar">
+      <button id="undo">↶ Undo</button>
+      <button id="redo">↷ Redo</button>
+      <button id="addLayer">＋ Layer</button>
+      <button id="clearLayer">Clear layer</button>
+      <button id="saveArt" class="active">⬇ Save PNG</button>
+    </div>
+    <div class="toolbar">
+      <label>Import image <input type="file" id="importImage" accept="image/*"></label>
+    </div>
+    <div class="layer-list" id="layers"></div>
+    <div class="canvas-wrap">
+      <div id="paintArea"><canvas id="layer0" width="1000" height="750" class="active-layer"></canvas></div>
+    </div>
+    <p class="small-note">Tip: Use your finger or a stylus to draw. Add layers to keep different parts of your artwork separate. Text tool asks for your words.</p>
+  </div>
+</section>
+
+<section id="collection">
+  <h2 class="section-title">Aditi's Can Collection 🥤</h2>
+  <p class="sub">A tiny gallery for those little cans you love collecting.</p>
+  <div class="panel">
+    <p class="sub">Add a photo of a can, give it a name and save it to your collection on this device.</p>
+    <input type="text" id="canName" placeholder="Can name (e.g. Diet Coke)">
+    <br><br>
+    <input type="text" id="canNote" placeholder="A little note (optional)">
+    <br><br>
+    <label class="small-note">Choose a can photo: <input type="file" id="canPhoto" accept="image/*"></label>
+    <br><br>
+    <button class="active" id="addCan">＋ Add to collection</button>
+    <div class="can-grid" id="canGrid"></div>
+    <p class="small-note">Photos are stored in this browser on this device. Large photos may use significant browser storage.</p>
+  </div>
+</section>
+
+<section id="music">
+  <h2 class="section-title">Music Corner 🎵</h2>
+  <p class="sub">A little soundtrack for your peaceful moments.</p>
+  <div class="panel">
+    <p class="sub">Choose an audio file stored on your device. Use music you own or have permission to play.</p>
+    <input type="file" id="musicFile" accept="audio/*">
+    <br><br>
+    <audio id="audio" controls style="width:100%"></audio>
+    <p class="small-note">You can add peaceful instrumentals or licensed English soft songs. Music won't start automatically.</p>
+  </div>
+</section>
+
+<section id="journal">
+  <h2 class="section-title">Little Journal 📖</h2>
+  <p class="sub">A quiet place for thoughts, little memories and random ideas.</p>
+  <div class="panel">
+    <input type="text" id="journalTitle" placeholder="Give this entry a title...">
+    <br><br>
+    <textarea id="journalText" placeholder="Write whatever is on your mind..."></textarea>
+    <br><br>
+    <button class="active" id="saveEntry">Save entry</button>
+    <div id="entries"></div>
+    <p class="small-note">Journal entries stay in this browser on this device. They are not uploaded to GitHub or shared with anyone. Avoid writing passwords or sensitive personal details.</p>
+  </div>
+</section>
+
+<section>
+  <div class="panel" style="text-align:center">
+    <h2 class="section-title">A Little Reminder ☁️</h2>
+    <p class="sub" style="margin-top:15px">You deserve moments that feel peaceful, days filled with creativity, and space to dream.</p>
+  </div>
+</section>
+</main>
+
+<footer>Made with care, under a little blue sky ☁️<br><br>The Blue Haven</footer>
+
+<script>
+/* PEACEFUL WORLD */
+function setWorld(mode) {
+  const world=document.getElementById('landscape');
+  world.className='world'+(mode==='day'?'':' '+mode);
+  document.querySelectorAll('.world-controls button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(mode+'Btn').classList.add('active');
+  document.getElementById('worldCaption').textContent =
+    mode==='day'?'Somewhere under a peaceful sky ☁️':
+    mode==='sunset'?'Let the day end softly 🌅':'A quiet night under the stars ✨';
+}
+
+/* DRAWING STUDIO WITH LAYERS */
+const area=document.getElementById('paintArea');
+const layerBox=document.getElementById('layers');
+let layers=[document.getElementById('layer0')], active=0;
+let tool='brush', drawing=false, start=null, snapshot=null;
+let undoStacks=[[]], redoStacks=[[]];
+
+function ctx(){return layers[active].getContext('2d')}
+function record() {
+  const c=layers[active];
+  undoStacks[active].push(c.toDataURL());
+  if(undoStacks[active].length>30)undoStacks[active].shift();
+  redoStacks[active]=[];
+}
+function restore(url) {
+  const img=new Image();
+  img.onload=()=>{ctx().clearRect(0,0,1000,750);ctx().drawImage(img,0,0)};
+  img.src=url;
+}
+function renderLayers(){
+  area.innerHTML='';
+  layers.forEach((c,i)=>{
+    c.classList.toggle('active-layer',i===active);
+    c.style.zIndex=i;
+    area.appendChild(c);
+  });
+  layerBox.innerHTML='';
+  layers.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.textContent=(i===active?'✓ ':'')+'Layer '+(i+1);
+    b.className=i===active?'active':'';
+    b.onclick=()=>{active=i;renderLayers()};
+    layerBox.appendChild(b);
+  });
+}
+document.querySelectorAll('[data-tool]').forEach(b=>{
+  b.onclick=()=>{
+    tool=b.dataset.tool;
+    document.querySelectorAll('[data-tool]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  };
+});
+function point(e){
+  const r=area.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*750/r.height};
+}
+function styleLine(c){
+  c.lineWidth=Number(document.getElementById('size').value);
+  c.lineCap='round';c.lineJoin='round';
+  c.globalAlpha=Number(document.getElementById('opacity').value)/100;
+  c.strokeStyle=document.getElementById('colour').value;
+  c.fillStyle=document.getElementById('colour').value;
+}
+function drawShape(p) {
+  const c=ctx();c.putImageData(snapshot,0,0);styleLine(c);
+  c.beginPath();
+  if(tool==='line'){c.moveTo(start.x,start.y);c.lineTo(p.x,p.y);c.stroke()}
+  if(tool==='rect'){c.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y)}
+  if(tool==='circle'){
+    const dx=p.x-start.x,dy=p.y-start.y;
+    c.ellipse(start.x,start.y,Math.abs(dx),Math.abs(dy),0,0,Math.PI*2);
+    c.stroke();
+  }
+}
+area.addEventListener('pointerdown',e=>{
+  if(tool==='text'){
+    const p=point(e),txt=prompt('What would you like to write?');
+    if(txt){record();const c=ctx();c.save();c.globalAlpha=Number(document.getElementById('opacity').value)/100;c.fillStyle=document.getElementById('colour').value;c.font='34px Georgia';c.fillText(txt,p.x,p.y);c.restore()}
+    return;
+  }
+  drawing=true;start=point(e);record();
+  snapshot=ctx().getImageData(0,0,1000,750);
+  const c=ctx();styleLine(c);
+  if(tool==='brush'||tool==='pencil'||tool==='eraser'){
+    c.beginPath();c.moveTo(start.x,start.y);
+    if(tool==='pencil')c.lineWidth=Math.max(1,Number(document.getElementById('size').value)*.45);
+    if(tool==='eraser'){c.globalCompositeOperation='destination-out';c.lineWidth=Number(document.getElementById('size').value)*2}
+  }
+  area.setPointerCapture(e.pointerId);
+});
+area.addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  const p=point(e),c=ctx();
+  if(tool==='brush'||tool==='pencil'||tool==='eraser'){
+    styleLine(c);
+    if(tool==='eraser'){c.globalCompositeOperation='destination-out';c.lineWidth=Number(document.getElementById('size').value)*2}
+    if(tool==='pencil')c.lineWidth=Math.max(1,Number(document.getElementById('size').value)*.45);
+    c.lineTo(p.x,p.y);c.stroke();
+  } else drawShape(p);
+});
+function stopDraw(e){
+  if(!drawing)return;
+  if(['line','rect','circle'].includes(tool))drawShape(point(e));
+  ctx().globalCompositeOperation='source-over';ctx().globalAlpha=1;
+  drawing=false;
+}
+area.addEventListener('pointerup',stopDraw);
+area.addEventListener('pointercancel',stopDraw);
+
+document.getElementById('undo').onclick=()=>{
+  if(!undoStacks[active].length)return;
+  redoStacks[active].push(layers[active].toDataURL());
+  restore(undoStacks[active].pop());
+};
+document.getElementById('redo').onclick=()=>{
+  if(!redoStacks[active].length)return;
+  undoStacks[active].push(layers[active].toDataURL());
+  restore(redoStacks[active].pop());
+};
+document.getElementById('addLayer').onclick=()=>{
+  const c=document.createElement('canvas');c.width=1000;c.height=750;
+  layers.push(c);undoStacks.push([]);redoStacks.push([]);
+  active=layers.length-1;renderLayers();
+};
+document.getElementById('clearLayer').onclick=()=>{
+  if(confirm('Clear this layer?')){record();ctx().clearRect(0,0,1000,750)}
+};
+document.getElementById('saveArt').onclick=()=>{
+  const out=document.createElement('canvas');out.width=1000;out.height=750;
+  const c=out.getContext('2d');
+  c.fillStyle='white';c.fillRect(0,0,1000,750);
+  layers.forEach(l=>c.drawImage(l,0,0));
+  const a=document.createElement('a');a.download='my-blue-haven-art.png';a.href=out.toDataURL('image/png');a.click();
+};
+document.getElementById('importImage').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    record();const c=ctx();
+    const scale=Math.min(1000/img.width,750/img.height);
+    const w=img.width*scale,h=img.height*scale;
+    c.drawImage(img,(1000-w)/2,(750-h)/2,w,h);
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+};
+renderLayers();
+
+/* JOURNAL - SAVED LOCALLY */
+const journalKey='blueHavenJournalV1';
+function getEntries(){
+  try{return JSON.parse(localStorage.getItem(journalKey)||'[]')}catch(e){return []}
+}
+function showEntries(){
+  const box=document.getElementById('entries');box.innerHTML='';
+  getEntries().forEach((entry,i)=>{
+    const div=document.createElement('div');div.className='entry';
+    const title=document.createElement('strong');title.textContent=entry.title||'A little thought';
+    const date=document.createElement('small');date.textContent='  •  '+entry.date;
+    const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=entry.text;
+    const del=document.createElement('button');del.textContent='Delete';
+    del.onclick=()=>{
+      if(confirm('Delete this journal entry?')){
+        const all=getEntries();all.splice(i,1);localStorage.setItem(journalKey,JSON.stringify(all));showEntries();
+      }
+    };
+    div.append(title,date,body,del);box.appendChild(div);
+  });
+}
+document.getElementById('saveEntry').onclick=()=>{
+  const title=document.getElementById('journalTitle').value.trim();
+  const text=document.getElementById('journalText').value.trim();
+  if(!text){alert('Write a little something first.');return}
+  const all=getEntries();
+  all.unshift({title,text,date:new Date().toLocaleString()});
+  try{
+    localStorage.setItem(journalKey,JSON.stringify(all));
+    document.getElementById('journalTitle').value='';
+    document.getElementById('journalText').value='';
+    showEntries();
+  }catch(e){alert('Device storage is full. Try removing some older entries.')}
+};
+showEntries();
+
+/* CAN COLLECTION - LOCAL DEVICE */
+const canKey='blueHavenCansV1';
+function getCans(){try{return JSON.parse(localStorage.getItem(canKey)||'[]')}catch(e){return []}}
+function showCans(){
+  const box=document.getElementById('canGrid');box.innerHTML='';
+  getCans().forEach((can,i)=>{
+    const card=document.createElement('div');card.className='can-card';
+    const img=document.createElement('img');img.src=can.image;img.alt='Collected can';
+    const h=document.createElement('h3');h.textContent=can.name;
+    const p=document.createElement('p');p.textContent=can.note;
+    const del=document.createElement('button');del.textContent='Remove';
+    del.onclick=()=>{
+      if(confirm('Remove this can from the collection?')){
+        const all=getCans();all.splice(i,1);local
